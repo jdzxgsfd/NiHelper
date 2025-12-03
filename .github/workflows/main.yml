@@ -468,18 +468,16 @@ jobs:
                 Invoke-RestMethod -Uri $existingRelease.url -Headers @{ "Authorization" = "token $token" } -Method Delete | Out-Null
                 Write-Host "发布删除成功"
               }
-              else {
                 # 创建新发布
-                  Write-Host "创建发布 $tag..."
-                  $createReleaseBody = @{
-                    tag_name = $tag
-                    name = $title
-                    body = "Auto publish assets"
-                    draft = $false
-                    prerelease = $false
-                  } | ConvertTo-Json
-                  $release = Invoke-RestMethod -Uri $releasesUrl -Headers @{ "Authorization" = "token $token"; "Content-Type" = "application/json" } -Method Post -Body $createReleaseBody
-              }
+                Write-Host "创建发布 $tag..."
+                $createReleaseBody = @{
+                  tag_name = $tag
+                  name = $title
+                  body = "Auto publish assets"
+                  draft = $false
+                  prerelease = $false
+                } | ConvertTo-Json
+                $release = Invoke-RestMethod -Uri $releasesUrl -Headers @{ "Authorization" = "token $token"; "Content-Type" = "application/json" } -Method Post -Body $createReleaseBody
 
 
 
