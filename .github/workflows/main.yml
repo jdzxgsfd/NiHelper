@@ -464,10 +464,9 @@ jobs:
               $releases = Invoke-RestMethod -Uri $releasesUrl -Headers @{ "Authorization" = "token $token" } -Method Get
               $existingRelease = $releases | Where-Object { $_.tag_name -eq $tag }
               if ($existingRelease) {
-                # Write-Host "删除已有发布 $tag..."
-                # Invoke-RestMethod -Uri $existingRelease.url -Headers @{ "Authorization" = "token $token" } -Method Delete | Out-Null
-                # Write-Host "发布删除成功"
-                $release = $existingRelease
+                Write-Host "删除已有发布 $tag..."
+                Invoke-RestMethod -Uri $existingRelease.url -Headers @{ "Authorization" = "token $token" } -Method Delete | Out-Null
+                Write-Host "发布删除成功"
               }
               else {
                 # 创建新发布
